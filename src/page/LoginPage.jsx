@@ -61,8 +61,26 @@ const LoginPage = () => {
 
             } catch (error) {
 
-                toast.error("Can't sign in something went wrong check the console");
-                console.log(error.response.data);
+                if (error.response) {
+   
+                    console.log("Status:", error.response.status);
+                    console.log("Data:", error.response.data);
+
+                    toast.error(
+                    error.response.data?.message ||
+                    "Invalid email or password"
+                    );
+
+                } else if (error.request) {
+                    
+                    console.log("No response received:", error.request);
+                    toast.error("Cannot reach server. Is backend running?");
+
+                } else {
+                    
+                    console.log("Error:", error.message);
+                    toast.error("Unexpected error occurred");
+                }
                 
                 
             }finally{
